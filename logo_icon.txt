@@ -1,0 +1,7 @@
+1. lucide
+2. iconify
+3. openmoji
+4. Heroicons
+5. Feather
+6. fluencticons
+7. simpleicons
