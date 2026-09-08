@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -101,7 +101,7 @@ function Home() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ScrollManager />
 
       <Routes>
@@ -111,7 +111,7 @@ function App() {
           element={<ProjectDetails />}
         />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
