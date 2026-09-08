@@ -31,7 +31,10 @@ function Hero() {
 
                     <div className="hero-buttons">
 
-                        <a href="#projects" className="primary-btn">
+                        <a href="#projects" className="primary-btn" onClick={(e) => {
+                            e.preventDefault();
+                            document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }}>
                             View My Work
                             <ArrowDown size={17} />
                         </a>

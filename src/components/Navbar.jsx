@@ -36,15 +36,8 @@ function Navbar() {
                 if (rect.top <= window.innerHeight * 0.4) {
                     setActiveSection(section.id);
 
-                    // Silently update the URL hash so refresh brings user back here
-                    const currentHash = window.location.hash;
-                    if (currentHash !== `#${section.id}` && section.id !== "home") {
-                        window.history.replaceState(null, '', `#${section.id}`);
-                    } else if (currentHash && section.id === "home") {
-                        window.history.replaceState(null, '', '/');
-                    }
-
-                    break;
+                    // Removed silent URL hash update because it conflicts with HashRouter 
+                    // and causes blank screens (e.g. 404s) on page refresh.
                 }
             }
         };
@@ -57,7 +50,8 @@ function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const handleNavClick = (id) => {
+    const handleNavClick = (e, id) => {
+        e.preventDefault();
         setMenuOpen(false);
 
         const section = document.getElementById(id);
@@ -77,7 +71,7 @@ function Navbar() {
                 <a
                     href="#home"
                     className="logo"
-                    onClick={() => handleNavClick("home")}
+                    onClick={(e) => handleNavClick(e, "home")}
                 >
                     Dhairya<span>.</span>
                 </a>
@@ -88,7 +82,7 @@ function Navbar() {
                             key={item.id}
                             href={`#${item.id}`}
                             className={activeSection === item.id ? "active" : ""}
-                            onClick={() => handleNavClick(item.id)}
+                            onClick={(e) => handleNavClick(e, item.id)}
                         >
                             {item.name}
                         </a>
