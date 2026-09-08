@@ -572,7 +572,8 @@ HERO
 
   .code-content {
     padding: 22px 16px 30px;
-    font-size: 12px;
+    font-size: 11px;
+    overflow-x: auto;
   }
 
   .code-indent {
@@ -782,9 +783,9 @@ SKILLS
 
 /* Skills Responsive */
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
   .skills-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
 }
 
@@ -900,9 +901,9 @@ PROJECTS
   }
 }
 
-@media (max-width: 650px) {
+@media (max-width: 768px) {
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
 
   .project-card {
@@ -1346,7 +1347,7 @@ BEYOND CODE
 
   .hobbies-grid,
   .interests-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
 }
 
