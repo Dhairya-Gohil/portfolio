@@ -74,7 +74,6 @@ function ProjectDetails() {
 
                     {project.github && project.github !== "#" && (
                         <div className="project-details-actions">
-                            <p>{project.github}</p>
                             <a
                                 href={project.github}
                                 target="_blank"
