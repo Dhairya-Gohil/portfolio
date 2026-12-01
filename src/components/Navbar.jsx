@@ -38,6 +38,7 @@ function Navbar() {
 
                     // Removed silent URL hash update because it conflicts with HashRouter 
                     // and causes blank screens (e.g. 404s) on page refresh.
+                    break;
                 }
             }
         };
@@ -45,9 +46,12 @@ function Navbar() {
         window.addEventListener("scroll", handleScroll);
         // Call it immediately over a few ticks to assert position on refresh
         handleScroll();
-        setTimeout(handleScroll, 100);
+        const timer = setTimeout(handleScroll, 100);
 
-        return () => window.removeEventListener("scroll", handleScroll);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            clearTimeout(timer);
+        };
     }, []);
 
     const handleNavClick = (e, id) => {
